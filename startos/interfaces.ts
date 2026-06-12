@@ -8,7 +8,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     protocol: 'http',
   })
   const ui = sdk.createInterface(effects, {
-    name: i18n('Routstr API'),
+    name: i18n('Routstrd API'),
     id: 'api',
     description: i18n('The OpenAI-compatible API for routstrd'),
     type: 'api',

@@ -3,7 +3,7 @@ import { short, long } from "./i18n"
 
 export const manifest = setupManifest({
   id: "routstr",
-  title: "Routstr",
+  title: "Routstrd",
   license: "MIT",
   packageRepo: "https://github.com/routstr/routstrd-startos",
   upstreamRepo: "https://github.com/routstr/routstrd",

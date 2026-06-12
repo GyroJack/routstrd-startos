@@ -1,22 +1,20 @@
 export const short = {
-  en_US: "Decentralized LLM request routing daemon",
-  es_ES: "Demonio de enrutamiento descentralizado de solicitudes LLM",
-  de_DE: "Dezentraler LLM-Anfrage-Routing-Daemon",
-  pl_PL: "Zdecentralizowany demon routingu żądań LLM",
-  fr_FR: "Démon décentralisé de routage de requêtes LLM",
+  en_US: "Routstr daemon for LLM provider discovery and request routing",
+  es_ES: "Demonio Routstr para descubrimiento de proveedores LLM y enrutamiento de solicitudes",
+  de_DE: "Routstr-Daemon für LLM-Provider-Erkennung und Anfrage-Routing",
+  pl_PL: "Demon Routstr do wykrywania dostawców LLM i routingu żądań",
+  fr_FR: "Démon Routstr pour la découverte de fournisseurs LLM et le routage de requêtes",
 }
 
 export const long = {
   en_US:
-    "Routstr is a daemon that discovers LLM providers via Nostr and routes chat completion requests to the best available provider. It integrates with Cashu for micropayment-based routing and exposes an OpenAI-compatible API.",
+    "routstrd is a Bun-based daemon for the Routstr protocol. It integrates with cocod for Cashu wallet management, discovers LLM providers via Nostr, and routes chat completion requests to the best available provider. Exposes an OpenAI-compatible API.",
   es_ES:
-    "Routstr es un demonio que descubre proveedores LLM a través de Nostr y enruta las solicitudes de completado de chat al mejor proveedor disponible. Se integra con Cashu para enrutamiento basado en micropagos y expone una API compatible con OpenAI.",
+    "routstrd es un demonio basado en Bun para el protocolo Routstr. Se integra con cocod para la gestión de billetera Cashu, descubre proveedores LLM a través de Nostr y enruta solicitudes de chat al mejor proveedor disponible. Expone una API compatible con OpenAI.",
   de_DE:
-    "Routstr ist ein Daemon, der LLM-Anbieter über Nostr entdeckt und Chat-Anfragen an den besten verfügbaren Anbieter weiterleitet. Es integriert sich mit Cashu für Mikrozahlungs-basiertes Routing und stellt eine OpenAI-kompatible API bereit.",
+    "routstrd ist ein Bun-basierter Daemon für das Routstr-Protokoll. Es integriert sich mit cocod für Cashu-Wallet-Verwaltung, entdeckt LLM-Anbieter über Nostr und leitet Chat-Anfragen an den besten verfügbaren Anbieter weiter. Stellt eine OpenAI-kompatible API bereit.",
   pl_PL:
-    "Routstr to demon, który odkrywa dostawców LLM przez Nostr i kieruje żądania uzupełniania czatu do najlepszego dostępnego dostawcy. Integruje się z Cashu w celu routingu opartego na mikropłatnościach i udostępnia API zgodne z OpenAI.",
+    "routstrd to demon oparty na Bun dla protokołu Routstr. Integruje się z cocod do zarządzania portfelem Cashu, wykrywa dostawców LLM przez Nostr i kieruje żądania czatu do najlepszego dostępnego dostawcy. Udostępnia API zgodne z OpenAI.",
   fr_FR:
-    "Routstr est un démon qui découvre les fournisseurs LLM via Nostr et achemine les requêtes de complétion de chat vers le meilleur fournisseur disponible. Il s'intègre à Cashu pour le routage par micropaiement et expose une API compatible OpenAI.",
+    "routstrd est un démon basé sur Bun pour le protocole Routstr. Il s'intègre à cocod pour la gestion de portefeuille Cashu, découvre les fournisseurs LLM via Nostr et achemine les requêtes de chat vers le meilleur fournisseur disponible. Expose une API compatible OpenAI.",
 }
-
-

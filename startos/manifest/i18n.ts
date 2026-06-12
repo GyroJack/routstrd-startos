@@ -19,15 +19,4 @@ export const long = {
     "Routstr est un démon qui découvre les fournisseurs LLM via Nostr et achemine les requêtes de complétion de chat vers le meilleur fournisseur disponible. Il s'intègre à Cashu pour le routage par micropaiement et expose une API compatible OpenAI.",
 }
 
-export const alertInstall = {
-  en_US:
-    "After install, use the Connect NWC action to link your Nostr Wallet Connect provider. Then use the Fund from NWC action to deposit sats to your Cashu mint. These are needed before making chat requests.",
-  es_ES:
-    "Después de instalar, usa la acción Conectar NWC para vincular tu proveedor Nostr Wallet Connect y la acción Fondear desde NWC para depositar sats.",
-  de_DE:
-    "Verbinden Sie nach der Installation NWC mit der Aktion „NWC verbinden“ und zahlen Sie Sats mit „Von NWC einzahlen“ ein, bevor Sie Chat-Anfragen stellen.",
-  pl_PL:
-    "Po instalacji użyj akcji Połącz NWC, aby połączyć portfel Nostr Wallet Connect, a następnie Doładuj z NWC, aby zasilić mint Cashu.",
-  fr_FR:
-    "Après l'installation, utilisez Connecter NWC pour lier votre fournisseur Nostr Wallet Connect, puis Alimenter depuis NWC pour déposer des sats.",
-}
+

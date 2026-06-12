@@ -1,5 +1,5 @@
 import { setupManifest } from "@start9labs/start-sdk"
-import { short, long, alertInstall } from "./i18n"
+import { short, long } from "./i18n"
 
 export const manifest = setupManifest({
   id: "routstr",
@@ -18,7 +18,7 @@ export const manifest = setupManifest({
     },
   },
   alerts: {
-    install: alertInstall,
+    install: null,
     update: null,
     uninstall: null,
     restore: null,

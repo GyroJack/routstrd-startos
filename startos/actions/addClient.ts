@@ -11,12 +11,6 @@ const addClientSpec = InputSpec.of({
     required: true,
     default: "",
   }),
-  id: Value.text({
-    name: i18n("Client ID"),
-    description: null,
-    required: true,
-    default: "",
-  }),
   ownerNpub: Value.text({
     name: i18n("Owner npub (optional)"),
     description: null,
@@ -25,11 +19,18 @@ const addClientSpec = InputSpec.of({
   }),
 })
 
+function sanitizeId(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+}
+
 export const addClient = sdk.Action.withInput(
   "add-client",
   async () => ({
     name: i18n("Add Client"),
-    description: i18n("Register a new API client"),
+    description: i18n("Register a new API client (e.g. OpenCode, Goose, Hermes)"),
     warning: null,
     allowedStatuses: "any",
     group: "Clients",
@@ -37,17 +38,16 @@ export const addClient = sdk.Action.withInput(
     hasInput: true,
   }),
   addClientSpec,
-  async ({ effects }) => ({ name: "", id: "", ownerNpub: "" }),
+  async ({ effects }) => ({ name: "", ownerNpub: "" }),
   async ({ effects, input }) => {
     const base = `http://localhost:${daemonPort}`
     const name = input.name?.trim() || ""
-    const id = input.id?.trim() || ""
 
-    if (!name || !id) {
-      return { version: "1", title: i18n("Add Client"), message: "Name and ID are required.", result: null }
+    if (!name) {
+      return { version: "1", title: i18n("Add Client"), message: "Name is required.", result: null }
     }
 
-    const body: any = { name, id }
+    const body: any = { name, id: sanitizeId(name) }
     if (input.ownerNpub?.trim()) body.ownerNpub = input.ownerNpub.trim()
 
     const res = await fetch(`${base}/clients/add`, {
@@ -67,13 +67,27 @@ export const addClient = sdk.Action.withInput(
       title: i18n("Add Client"),
       message: res.output?.message || "Client added.",
       result: {
-        type: "single",
-        name: i18n("API Key"),
-        description: null,
-        value: res.output?.client?.apiKey || "",
-        masked: true,
-        copyable: true,
-        qr: false,
+        type: "group",
+        value: [
+          {
+            type: "single",
+            name: i18n("Client Name"),
+            description: null,
+            value: res.output?.client?.name || name,
+            masked: false,
+            copyable: false,
+            qr: false,
+          },
+          {
+            type: "single",
+            name: i18n("API Key"),
+            description: null,
+            value: res.output?.client?.apiKey || "",
+            masked: true,
+            copyable: true,
+            qr: false,
+          },
+        ],
       },
     }
   },

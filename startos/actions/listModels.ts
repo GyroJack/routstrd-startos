@@ -6,7 +6,7 @@ export const listModels = sdk.Action.withoutInput(
   "list-models",
   async () => ({
     name: i18n("List Models"),
-    description: i18n("Shows available routstr21 models"),
+    description: i18n("Shows available models. First load may take 10-20s while discovering models via Nostr."),
     warning: null,
     allowedStatuses: "any",
     group: "Status",
@@ -33,7 +33,7 @@ export const listModels = sdk.Action.withoutInput(
     const items = res.data.map((m: any) => ({
       type: "single" as const,
       name: m.context_length ? `${m.context_length} ctx` : "",
-      description: m.description || null,
+      description: null,
       value: m.id,
       masked: false,
       copyable: false,

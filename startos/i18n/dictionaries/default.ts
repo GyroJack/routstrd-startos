@@ -11,7 +11,7 @@ const dict = {
   'Routstr API': 4,
   'The OpenAI-compatible API for routstrd': 5,
 
-  // actions
+  // actions — metadata
   'Get Balance': 6,
   'Retrieves wallet and API key balances': 7,
   'List Models': 8,
@@ -28,11 +28,64 @@ const dict = {
   'Shows recent usage logs': 19,
   'Amount (sats)': 20,
   'Cashu Token': 21,
+  'NWC Status': 22,
+  'Shows NWC connection and auto-refill status': 23,
+  'Connect NWC': 24,
+  'Connect to a Nostr Wallet Connect provider': 25,
+  'Disconnect NWC': 26,
+  'Disconnect from the NWC provider': 27,
+  'NWC Auto-Refill': 28,
+  'Configure automatic refill from your NWC wallet': 29,
+  'Fund from NWC': 30,
+  'Pull sats from the connected NWC wallet': 31,
+  'Send Cashu': 32,
+  'Create a Cashu token to send to someone': 33,
+  'Pay Bolt11': 34,
+  'Pay a Lightning invoice with your wallet balance': 35,
+  'NWC Connection String': 36,
+  'Enable Auto-Refill': 37,
+  'Threshold (sats)': 38,
+  'Invoice': 39,
+  'Mint URL (optional)': 40,
+  'Send Amount (sats)': 41,
+  'Refill Amount (sats)': 65,
+
+  // action result labels
+  'Daemon': 42,
+  'Wallet': 43,
+  'NWC': 44,
+  'Connected': 45,
+  'Not connected': 46,
+  'Running': 47,
+  'Stopped': 48,
+  'Enabled': 49,
+  'Disabled': 50,
+  'API Keys': 51,
+  'Total': 52,
+  'Models Found': 53,
+  'Model Description': 54,
+  'Usage Entries': 55,
+  'Total Cost': 56,
+  'NWC Balance': 58,
+  'Active Mint': 59,
+  'Error': 60,
+  'Daemon unreachable': 61,
+  'No models found': 62,
+  'No usage entries yet': 63,
+  'No wallet data': 64,
+  'Token': 68,
+
+  // result messages
+  'Models refreshed from Nostr': 57,
+  'Payment sent': 69,
+  'Pay this Lightning invoice from any wallet': 70,
+  'Connected to NWC provider': 71,
+  'NWC disconnected': 72,
+  'Successfully funded': 73,
+  'via NWC': 74,
+  'NWC not connected. Use the Connect NWC action.': 75,
 } as const
 
-/**
- * Plumbing. DO NOT EDIT.
- */
 export type I18nKey = keyof typeof dict
 export type LangDict = Record<(typeof dict)[I18nKey], string>
 export default dict

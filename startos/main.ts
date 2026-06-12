@@ -1,31 +1,29 @@
-import { i18n } from './i18n'
-import { sdk } from './sdk'
-import { daemonPort } from './utils'
+import { i18n } from "./i18n"
+import { sdk } from "./sdk"
+import { daemonPort } from "./utils"
 
 export const main = sdk.setupMain(async ({ effects }) => {
-  console.info(i18n('Starting Routstr Daemon!'))
+  console.info(i18n("Starting Routstr Daemon!"))
 
-  return sdk.Daemons.of(effects).addDaemon('primary', {
+  return sdk.Daemons.of(effects).addDaemon("primary", {
     subcontainer: await sdk.SubContainer.of(
       effects,
-      { imageId: 'routstrd' },
+      { imageId: "routstrd" },
       sdk.Mounts.of().mountVolume({
-        volumeId: 'main',
+        volumeId: "main",
         subpath: null,
-        mountpoint: '/data',
+        mountpoint: "/data",
         readonly: false,
       }),
-      'routstrd-sub',
+      "routstrd-sub",
     ),
-    exec: {
-      command: ['bun', 'dist/daemon/index.js'],
-    },
+    exec: { command: ["bun", "dist/daemon/index.js"] },
     ready: {
-      display: i18n('Routstr Daemon'),
+      display: i18n("Routstr Daemon"),
       fn: () =>
         sdk.healthCheck.checkWebUrl(effects, `http://localhost:${daemonPort}/health`, {
-          successMessage: i18n('The Routstr daemon is ready'),
-          errorMessage: i18n('The Routstr daemon is not ready'),
+          successMessage: i18n("The Routstr daemon is ready"),
+          errorMessage: i18n("The Routstr daemon is not ready"),
         }),
     },
     requires: [],

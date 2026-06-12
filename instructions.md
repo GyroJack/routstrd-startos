@@ -1,25 +1,32 @@
-# Hello World
+# Routstr on StartOS
 
-You've installed Hello World — there's nothing to configure and nothing to set up. This page covers how to open the page it serves and where to read more. (If you're a developer, Hello World is also the recommended packaging template.)
+Routstr is a decentralized LLM request routing daemon. It discovers LLM providers via Nostr and routes chat completion requests to the best available provider. It integrates with Cashu for micropayment-based routing and exposes an OpenAI-compatible API on port 8008.
 
-## Documentation
+## Setup
 
-- [Hello World upstream docs](https://github.com/Start9Labs/hello-world/blob/master/README.md) — the README for the web server this package runs.
-- [StartOS Packaging Guide](https://docs.start9.com/packaging) — how to build a StartOS service package from that template.
+1. **Connect a Nostr Wallet Connect provider** — use the "Connect NWC" action in the Actions tab. Paste your NWC connection string (e.g., from Nostr Wallet Connect or Alby).
 
-## What you get on StartOS
+2. **Fund your wallet** — use the "Fund from NWC" action to pull sats from your NWC wallet to your Cashu mint. You can also configure auto-refill with the "NWC Auto-Refill" action.
 
-- **A running web server** that serves a single static page.
-- **Nothing to configure and no actions** — the service starts on its own and is immediately usable.
+3. **Receive funds directly** — use "Receive Bolt11" to create a Lightning invoice anyone can pay.
 
-## Getting set up
+4. **Start using the API** — point any OpenAI-compatible client at the connection URL shown in the Interfaces tab.
 
-There's no setup wizard, no admin password, no first-run prompt — Hello World is usable the moment it starts. To view the page it serves:
+## API Access
 
-1. Open Hello World's **Dashboard** tab.
-2. Click the **Web UI** interface to open the served page in your browser.
+The service exposes an OpenAI-compatible API. Use the connection URL shown in StartOS:
 
-## Limitations
+```
+curl -k https://<startos-host>:<port>/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-sonnet-4.6","messages":[{"role":"user","content":"hello"}]}'
+```
 
-- Hello World is intentionally minimal. It is not a useful service on its own; it exists to demonstrate the StartOS packaging system.
-- The page content is static and cannot be customized through the StartOS UI.
+Note: StartOS uses self-signed certificates. Use `-k` with curl or configure your client to skip TLS verification when connecting via LAN.
+
+## Important Notes
+
+- Read the **Instructions** section for information on StartOS Services.
+- You must fund your wallet before making chat requests. The initial wallet balance is 0.
+- Routstrd auto-discovers models from the Nostr network. No manual configuration needed.
+- Autofill is enabled by default.

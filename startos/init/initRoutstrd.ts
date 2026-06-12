@@ -1,21 +1,11 @@
-import { writeFile, mkdir } from 'node:fs/promises'
-import { sdk } from '../sdk'
+import { sdk } from "../sdk"
+import { configJson } from "../fileModels/config.json"
+import { storeJson } from "../fileModels/store.json"
 
-export const initRoutstrd = sdk.setupOnInit(async (effects, kind) => {
-  if (kind !== 'install') return
+export const seedConfig = sdk.setupOnInit(async (effects) => {
+  await configJson.merge(effects, {})
+})
 
-  console.log('Initializing routstrd...')
-
-  await mkdir('/data/logs', { recursive: true }).catch(() => {})
-  await mkdir('/data/requests', { recursive: true }).catch(() => {})
-
-  const config = {
-    port: 8008,
-    provider: null,
-    cocodPath: null,
-    mode: 'apikeys' as const,
-  }
-
-  await writeFile('/data/config.json', JSON.stringify(config, null, 2))
-  console.log('routstrd config seeded.')
+export const seedStore = sdk.setupOnInit(async (effects) => {
+  await storeJson.merge(effects, {})
 })

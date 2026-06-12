@@ -1,12 +1,12 @@
-import { sdk } from '../sdk'
-import { i18n } from '../i18n'
-import { daemonPort } from '../utils'
+import { sdk } from "../sdk"
+import { i18n } from "../i18n"
+import { daemonPort } from "../utils"
 
 const { InputSpec, Value } = sdk
 
 const bolt11InputSpec = InputSpec.of({
   amount: Value.number({
-    name: i18n('Amount (sats)'),
+    name: i18n("Amount (sats)"),
     description: null,
     required: true,
     default: 2100,
@@ -16,14 +16,14 @@ const bolt11InputSpec = InputSpec.of({
 })
 
 export const receiveBolt11 = sdk.Action.withInput(
-  'receive-bolt11',
-  async ({ effects }) => ({
-    name: i18n('Receive Bolt11'),
-    description: i18n('Create a Lightning invoice to receive sats'),
+  "receive-bolt11",
+  async () => ({
+    name: i18n("Receive Bolt11"),
+    description: i18n("Create a Lightning invoice to receive sats"),
     warning: null,
-    allowedStatuses: 'any',
+    allowedStatuses: "any",
     group: null,
-    visibility: 'enabled',
+    visibility: "enabled",
     hasInput: true,
   }),
   bolt11InputSpec,
@@ -33,26 +33,30 @@ export const receiveBolt11 = sdk.Action.withInput(
     const amount = input.amount || 2100
 
     const res = await fetch(`${base}/wallet/receive/bolt11`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ amount }),
-    }).then(r => r.json()).catch(() => ({ error: 'Daemon unreachable' }))
+    })
+      .then((r) => r.json())
+      .catch(() => ({ error: i18n("Daemon unreachable") }))
 
     if (res.error) {
-      return { version: '1', title: 'Error', message: res.error, result: null }
+      return { version: "1", title: i18n("Receive Bolt11"), message: res.error, result: null }
     }
 
     const invoice = res.output?.invoice
     if (!invoice) {
-      return { version: '1', title: 'Error', message: 'No invoice returned', result: null }
+      return { version: "1", title: i18n("Receive Bolt11"), message: "No invoice returned.", result: null }
     }
 
     return {
-      version: '1',
-      title: `Invoice (${amount} sats)`,
-      message: 'Pay this Lightning invoice to receive sats',
+      version: "1",
+      title: `${i18n("Receive Bolt11")} (${amount} sats)`,
+      message: i18n("Pay this Lightning invoice from any wallet"),
       result: {
-        type: 'single',
+        type: "single",
+        name: null,
+        description: null,
         value: invoice,
         copyable: true,
         qr: true,

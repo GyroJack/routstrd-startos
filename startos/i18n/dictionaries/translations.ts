@@ -85,6 +85,18 @@ const es: LangDict = {
   83: 'ID del Cliente',
   84: 'Npub del propietario (opcional)',
   85: 'Clave API',
+  86: 'Listar Proveedores',
+  87: 'Muestra todos los proveedores y su estado',
+  88: 'Deshabilitar Proveedores',
+  89: 'Deshabilitar proveedores por número(s) de índice, ej. 0,2,5',
+  90: 'Habilitar Proveedores',
+  91: 'Habilitar proveedores previamente deshabilitados, ej. 0,2,5',
+  92: 'Índices de proveedor',
+  93: 'Listar Mints',
+  94: 'Muestra los mints Cashu configurados',
+  95: 'Añadir Mint',
+  96: 'Añadir un nuevo mint Cashu por URL',
+  97: 'URL del Mint',
 }
 
 const de: LangDict = {
@@ -172,6 +184,18 @@ const de: LangDict = {
   83: 'Client-ID',
   84: 'Besitzer-npub (optional)',
   85: 'API-Schlüssel',
+  86: 'Anbieter auflisten',
+  87: 'Zeigt alle Anbieter und ihren Status',
+  88: 'Anbieter deaktivieren',
+  89: 'Anbieter per Indexnummer(n) deaktivieren, z.B. 0,2,5',
+  90: 'Anbieter aktivieren',
+  91: 'Zuvor deaktivierte Anbieter aktivieren, z.B. 0,2,5',
+  92: 'Anbieter-Indizes',
+  93: 'Mints auflisten',
+  94: 'Zeigt konfigurierte Cashu-Mints',
+  95: 'Mint hinzufügen',
+  96: 'Einen neuen Cashu-Mint per URL hinzufügen',
+  97: 'Mint-URL',
 }
 
 const pl: LangDict = {
@@ -259,6 +283,18 @@ const pl: LangDict = {
   83: 'ID klienta',
   84: 'Npub właściciela (opcjonalnie)',
   85: 'Klucz API',
+  86: 'Lista dostawców',
+  87: 'Pokazuje wszystkich dostawców i ich status',
+  88: 'Wyłącz dostawców',
+  89: 'Wyłącz dostawców według numerów indeksu, np. 0,2,5',
+  90: 'Włącz dostawców',
+  91: 'Włącz wcześniej wyłączonych dostawców, np. 0,2,5',
+  92: 'Indeksy dostawców',
+  93: 'Lista mintów',
+  94: 'Pokazuje skonfigurowane minty Cashu',
+  95: 'Dodaj mint',
+  96: 'Dodaj nowy mint Cashu przez URL',
+  97: 'URL mintu',
 }
 
 const fr: LangDict = {
@@ -346,6 +382,18 @@ const fr: LangDict = {
   83: 'ID du client',
   84: 'Npub du propriétaire (optionnel)',
   85: 'Clé API',
+  86: 'Lister les fournisseurs',
+  87: 'Affiche tous les fournisseurs et leur statut',
+  88: 'Désactiver les fournisseurs',
+  89: 'Désactiver les fournisseurs par numéro d\'index, ex. 0,2,5',
+  90: 'Activer les fournisseurs',
+  91: 'Activer les fournisseurs précédemment désactivés, ex. 0,2,5',
+  92: 'Indices des fournisseurs',
+  93: 'Lister les mints',
+  94: 'Affiche les mints Cashu configurés',
+  95: 'Ajouter un mint',
+  96: 'Ajouter un nouveau mint Cashu par URL',
+  97: 'URL du mint',
 }
 
 export default {

@@ -96,6 +96,22 @@ const dict = {
   'Client ID': 83,
   'Owner npub (optional)': 84,
   'API Key': 85,
+
+  // providers
+  'List Providers': 86,
+  'Shows all providers and their status': 87,
+  'Disable Providers': 88,
+  'Disable providers by index number(s), e.g. 0,2,5': 89,
+  'Enable Providers': 90,
+  'Enable previously disabled providers by index number(s), e.g. 0,2,5': 91,
+  'Provider indices': 92,
+
+  // mints
+  'List Mints': 93,
+  'Shows configured Cashu mints': 94,
+  'Add Mint': 95,
+  'Add a new Cashu mint by URL': 96,
+  'Mint URL': 97,
 } as const
 
 export type I18nKey = keyof typeof dict

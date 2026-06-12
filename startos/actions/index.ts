@@ -16,6 +16,11 @@ import { payBolt11 } from "./payBolt11"
 import { listClients } from "./listClients"
 import { addClient } from "./addClient"
 import { deleteClient } from "./deleteClient"
+import { listProviders } from "./listProviders"
+import { disableProviders } from "./disableProviders"
+import { enableProviders } from "./enableProviders"
+import { listMints } from "./listMints"
+import { addMint } from "./addMint"
 
 export const actions = sdk.Actions.of()
   .addAction(getStatus)
@@ -27,6 +32,8 @@ export const actions = sdk.Actions.of()
   .addAction(receiveCashu)
   .addAction(sendCashu)
   .addAction(payBolt11)
+  .addAction(listMints)
+  .addAction(addMint)
   .addAction(nwcStatus)
   .addAction(nwcConnect)
   .addAction(nwcDisconnect)
@@ -35,3 +42,6 @@ export const actions = sdk.Actions.of()
   .addAction(listClients)
   .addAction(addClient)
   .addAction(deleteClient)
+  .addAction(listProviders)
+  .addAction(disableProviders)
+  .addAction(enableProviders)

@@ -22,7 +22,7 @@ export const nwcFund = sdk.Action.withInput(
     description: i18n("Pull sats from the connected NWC wallet"),
     warning: null,
     allowedStatuses: "any",
-    group: "NWC",
+    group: "3. NWC",
     visibility: "enabled",
     hasInput: true,
   }),

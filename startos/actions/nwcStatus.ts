@@ -9,7 +9,7 @@ export const nwcStatus = sdk.Action.withoutInput(
     description: i18n("Shows NWC connection and auto-refill status"),
     warning: null,
     allowedStatuses: "any",
-    group: "NWC",
+    group: "3. NWC",
     visibility: "enabled",
   }),
   async ({ effects }) => {

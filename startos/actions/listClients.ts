@@ -9,7 +9,7 @@ export const listClients = sdk.Action.withoutInput(
     description: i18n("Shows registered API clients"),
     warning: null,
     allowedStatuses: "any",
-    group: "Clients",
+    group: "4. Clients",
     visibility: "enabled",
   }),
   async ({ effects }) => {

@@ -9,7 +9,7 @@ export const refreshModels = sdk.Action.withoutInput(
     description: i18n("Force refresh models from Nostr"),
     warning: null,
     allowedStatuses: "any",
-    group: "Status",
+    group: "1. Status",
     visibility: "enabled",
   }),
   async ({ effects }) => {

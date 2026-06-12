@@ -9,7 +9,7 @@ export const listModels = sdk.Action.withoutInput(
     description: i18n("Shows available models. First load may take 10-20s while discovering models via Nostr."),
     warning: null,
     allowedStatuses: "any",
-    group: "Status",
+    group: "1. Status",
     visibility: "enabled",
   }),
   async ({ effects }) => {

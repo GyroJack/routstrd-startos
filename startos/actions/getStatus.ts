@@ -9,7 +9,7 @@ export const getStatus = sdk.Action.withoutInput(
     description: i18n("Shows daemon and wallet status"),
     warning: null,
     allowedStatuses: "any",
-    group: "Status",
+    group: "1. Status",
     visibility: "enabled",
   }),
   async ({ effects }) => {

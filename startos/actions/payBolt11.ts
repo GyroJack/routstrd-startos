@@ -26,7 +26,7 @@ export const payBolt11 = sdk.Action.withInput(
     description: i18n("Pay a Lightning invoice with your wallet balance"),
     warning: null,
     allowedStatuses: "any",
-    group: "Wallet",
+    group: "2. Wallet",
     visibility: "enabled",
     hasInput: true,
   }),

@@ -33,7 +33,7 @@ export const addClient = sdk.Action.withInput(
     description: i18n("Register a new API client (e.g. OpenCode, Goose, Hermes)"),
     warning: null,
     allowedStatuses: "any",
-    group: "Clients",
+    group: "4. Clients",
     visibility: "enabled",
     hasInput: true,
   }),

@@ -20,7 +20,7 @@ export const deleteClient = sdk.Action.withInput(
     description: i18n("Remove a registered API client"),
     warning: null,
     allowedStatuses: "any",
-    group: "Clients",
+    group: "4. Clients",
     visibility: "enabled",
     hasInput: true,
   }),

@@ -9,7 +9,7 @@ export const getBalance = sdk.Action.withoutInput(
     description: i18n("Retrieves wallet and API key balances"),
     warning: null,
     allowedStatuses: "any",
-    group: "Wallet",
+    group: "2. Wallet",
     visibility: "enabled",
   }),
   async ({ effects }) => {

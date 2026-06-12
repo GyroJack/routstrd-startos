@@ -28,7 +28,7 @@ export const sendCashu = sdk.Action.withInput(
     description: i18n("Create a Cashu token to send to someone"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "Wallet",
     visibility: "enabled",
     hasInput: true,
   }),

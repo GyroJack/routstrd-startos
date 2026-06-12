@@ -75,6 +75,16 @@ const es: LangDict = {
   73: 'Fondeado exitosamente',
   74: 'vía NWC',
   75: 'NWC no conectado. Usa la acción Conectar NWC.',
+  76: 'Listar Clientes',
+  77: 'Muestra los clientes API registrados',
+  78: 'Añadir Cliente',
+  79: 'Registrar un nuevo cliente API',
+  80: 'Eliminar Cliente',
+  81: 'Eliminar un cliente API registrado',
+  82: 'Nombre del Cliente',
+  83: 'ID del Cliente',
+  84: 'Npub del propietario (opcional)',
+  85: 'Clave API',
 }
 
 const de: LangDict = {
@@ -152,6 +162,16 @@ const de: LangDict = {
   73: 'Erfolgreich eingezahlt',
   74: 'via NWC',
   75: 'NWC nicht verbunden. Verwende die Aktion "NWC verbinden".',
+  76: 'Clients auflisten',
+  77: 'Zeigt registrierte API-Clients',
+  78: 'Client hinzufügen',
+  79: 'Einen neuen API-Client registrieren',
+  80: 'Client löschen',
+  81: 'Einen registrierten API-Client entfernen',
+  82: 'Client-Name',
+  83: 'Client-ID',
+  84: 'Besitzer-npub (optional)',
+  85: 'API-Schlüssel',
 }
 
 const pl: LangDict = {
@@ -229,6 +249,16 @@ const pl: LangDict = {
   73: 'Pomyślnie doładowano',
   74: 'przez NWC',
   75: 'NWC niepołączony. Użyj akcji Połącz NWC.',
+  76: 'Lista klientów',
+  77: 'Pokazuje zarejestrowanych klientów API',
+  78: 'Dodaj klienta',
+  79: 'Zarejestruj nowego klienta API',
+  80: 'Usuń klienta',
+  81: 'Usuń zarejestrowanego klienta API',
+  82: 'Nazwa klienta',
+  83: 'ID klienta',
+  84: 'Npub właściciela (opcjonalnie)',
+  85: 'Klucz API',
 }
 
 const fr: LangDict = {
@@ -306,6 +336,16 @@ const fr: LangDict = {
   73: 'Alimenté avec succès',
   74: 'via NWC',
   75: 'NWC non connecté. Utilisez l\'action Connecter NWC.',
+  76: 'Lister les clients',
+  77: 'Affiche les clients API enregistrés',
+  78: 'Ajouter un client',
+  79: 'Enregistrer un nouveau client API',
+  80: 'Supprimer un client',
+  81: 'Supprimer un client API enregistré',
+  82: 'Nom du client',
+  83: 'ID du client',
+  84: 'Npub du propriétaire (optionnel)',
+  85: 'Clé API',
 }
 
 export default {

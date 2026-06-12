@@ -9,12 +9,15 @@ export const listModels = sdk.Action.withoutInput(
     description: i18n("Shows available routstr21 models"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "Status",
     visibility: "enabled",
   }),
   async ({ effects }) => {
     const base = `http://localhost:${daemonPort}`
-    const res = await fetch(`${base}/v1/models`)
+
+    const res = await fetch(`${base}/v1/models`, {
+      signal: AbortSignal.timeout(15_000),
+    })
       .then((r) => r.json())
       .catch(() => null)
 
@@ -29,9 +32,9 @@ export const listModels = sdk.Action.withoutInput(
 
     const items = res.data.map((m: any) => ({
       type: "single" as const,
-      name: m.id,
+      name: m.context_length ? `${m.context_length} ctx` : "",
       description: m.description || null,
-      value: m.context_length ? `${m.context_length} ctx` : "",
+      value: m.id,
       masked: false,
       copyable: false,
       qr: false,

@@ -84,6 +84,18 @@ const dict = {
   'Successfully funded': 73,
   'via NWC': 74,
   'NWC not connected. Use the Connect NWC action.': 75,
+
+  // clients
+  'List Clients': 76,
+  'Shows registered API clients': 77,
+  'Add Client': 78,
+  'Register a new API client': 79,
+  'Delete Client': 80,
+  'Remove a registered API client': 81,
+  'Client Name': 82,
+  'Client ID': 83,
+  'Owner npub (optional)': 84,
+  'API Key': 85,
 } as const
 
 export type I18nKey = keyof typeof dict

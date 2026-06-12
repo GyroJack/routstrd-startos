@@ -9,7 +9,7 @@ export const getStatus = sdk.Action.withoutInput(
     description: i18n("Shows daemon and wallet status"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "Status",
     visibility: "enabled",
   }),
   async ({ effects }) => {
@@ -20,96 +20,76 @@ export const getStatus = sdk.Action.withoutInput(
       fetch(`${base}/nwc/status`).then((r) => r.json()).catch(() => null),
     ])
 
-    if (!statusRes) {
+    const s = statusRes?.output
+    if (!s) {
       return { version: "1", title: i18n("Get Status"), message: i18n("Daemon unreachable"), result: null }
     }
 
-    const items: any[] = []
+    const items: any[] = [
+      {
+        type: "single",
+        name: i18n("Daemon"),
+        description: null,
+        value: s.daemon === "running" ? i18n("Running") : i18n("Stopped"),
+        masked: false,
+        copyable: false,
+        qr: false,
+      },
+      {
+        type: "single",
+        name: i18n("Wallet"),
+        description: null,
+        value: s.wallet === "connected" ? i18n("Connected") : s.walletState || i18n("Not connected"),
+        masked: false,
+        copyable: false,
+        qr: false,
+      },
+      {
+        type: "single",
+        name: "Mode",
+        description: null,
+        value: s.mode || "unknown",
+        masked: false,
+        copyable: false,
+        qr: false,
+      },
+    ]
 
-    items.push({
-      type: "single",
-      name: i18n("Daemon"),
-      description: null,
-      value: statusRes.ok !== false ? i18n("Running") : i18n("Stopped"),
-      masked: false,
-      copyable: false,
-      qr: false,
-    })
+    if (s.error) {
+      items.push({
+        type: "single",
+        name: i18n("Error"),
+        description: null,
+        value: s.error,
+        masked: false,
+        copyable: false,
+        qr: false,
+      })
+    }
 
-    const nwcOutput = nwcRes?.output
+    const nwcOut = nwcRes?.output
     items.push({
       type: "single",
       name: i18n("NWC"),
       description: null,
-      value: nwcOutput?.connected ? i18n("Connected") : i18n("Not connected"),
+      value: nwcOut?.connected ? i18n("Connected") : i18n("Not connected"),
       masked: false,
       copyable: false,
       qr: false,
     })
 
-    if (nwcOutput?.connected) {
-      if (nwcOutput.alias) {
-        items.push({
-          type: "single",
-          name: "Alias",
-          description: null,
-          value: nwcOutput.alias,
-          masked: false,
-          copyable: false,
-          qr: false,
-        })
-      }
-      if (nwcOutput.balance != null) {
+    if (nwcOut?.connected) {
+      if (nwcOut.balance != null) {
         items.push({
           type: "single",
           name: i18n("NWC Balance"),
           description: null,
-          value: `${nwcOutput.balance} sats`,
+          value: `${nwcOut.balance} sats`,
           masked: false,
           copyable: false,
           qr: false,
         })
       }
-    }
-
-    const walletStatus = statusRes.walletStatus || statusRes.wallet
-    if (walletStatus) {
-      const state = typeof walletStatus === "string" ? walletStatus : walletStatus.state || walletStatus.status || (walletStatus.connected ? "connected" : "disconnected")
-      items.push({
-        type: "single",
-        name: i18n("Wallet"),
-        description: null,
-        value: state,
-        masked: false,
-        copyable: false,
-        qr: false,
-      })
-    }
-
-    if (walletStatus?.activeMint || walletStatus?.active_mint) {
-      const mintUrl = walletStatus.activeMint || walletStatus.active_mint
-      items.push({
-        type: "single",
-        name: i18n("Active Mint"),
-        description: null,
-        value: typeof mintUrl === "string" ? new URL(mintUrl).hostname : JSON.stringify(mintUrl),
-        masked: false,
-        copyable: false,
-        qr: false,
-      })
-    }
-
-    const modelCount = statusRes.modelCount ?? statusRes.models ?? (statusRes.output?.modelCount)
-    if (modelCount != null) {
-      items.push({
-        type: "single",
-        name: i18n("Models Found"),
-        description: null,
-        value: String(modelCount),
-        masked: false,
-        copyable: false,
-        qr: false,
-      })
     }
 
     return {

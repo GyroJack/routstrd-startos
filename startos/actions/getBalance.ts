@@ -9,32 +9,27 @@ export const getBalance = sdk.Action.withoutInput(
     description: i18n("Retrieves wallet and API key balances"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "Wallet",
     visibility: "enabled",
   }),
   async ({ effects }) => {
     const base = `http://localhost:${daemonPort}`
 
-    const [walletRes, keysRes] = await Promise.all([
-      fetch(`${base}/balance`)
-        .then((r) => r.json())
-        .catch(() => null),
-      fetch(`${base}/keys/balance`)
-        .then((r) => r.json())
-        .catch(() => null),
+    const [balRes, keysRes] = await Promise.all([
+      fetch(`${base}/balance`).then((r) => r.json()).catch(() => null),
+      fetch(`${base}/keys/balance`).then((r) => r.json()).catch(() => null),
     ])
 
-    if (!walletRes && !keysRes) {
+    if (!balRes && !keysRes) {
       return { version: "1", title: i18n("Get Balance"), message: i18n("Daemon unreachable"), result: null }
     }
 
     const items: any[] = []
 
-    if (walletRes?.balances && typeof walletRes.balances === "object") {
+    const balances = balRes?.output?.balances
+    if (balances && typeof balances === "object") {
       let total = 0
-      for (const [mint, bal] of Object.entries<number>(walletRes.balances)) {
-        total += bal
-      }
+      for (const bal of Object.values<number>(balances)) total += bal
       items.push({
         type: "single",
         name: `${i18n("Wallet")} ${i18n("Total")}`,
@@ -44,18 +39,6 @@ export const getBalance = sdk.Action.withoutInput(
         copyable: false,
         qr: false,
       })
-      for (const [mint, bal] of Object.entries<number>(walletRes.balances)) {
-        const shortMint = new URL(mint).hostname
-        items.push({
-          type: "single",
-          name: shortMint,
-          description: null,
-          value: `${bal} sats`,
-          masked: false,
-          copyable: false,
-          qr: false,
-        })
-      }
     } else {
       items.push({
         type: "single",
@@ -68,29 +51,32 @@ export const getBalance = sdk.Action.withoutInput(
       })
     }
 
-    if (keysRes?.keys && Array.isArray(keysRes.keys)) {
-      const apiKeys = keysRes.keys.filter((k: any) => k.id?.startsWith("apikey:"))
+    const keys = keysRes?.output?.keys
+    if (keys && Array.isArray(keys)) {
+      const apiKeys = keys.filter((k: any) => k.id?.startsWith("apikey:"))
       let total = 0
       for (const key of apiKeys) total += key.balance || 0
-      items.push({
-        type: "single",
-        name: `${i18n("API Keys")} ${i18n("Total")}`,
-        description: null,
-        value: `${total} sats`,
-        masked: false,
-        copyable: false,
-        qr: false,
-      })
-      for (const key of apiKeys) {
+      if (apiKeys.length > 0) {
         items.push({
           type: "single",
-          name: key.name || key.id,
+          name: `${i18n("API Keys")} ${i18n("Total")}`,
           description: null,
-          value: `${key.balance || 0} sats`,
+          value: `${total} sats`,
           masked: false,
           copyable: false,
           qr: false,
         })
+        for (const key of apiKeys) {
+          items.push({
+            type: "single",
+            name: key.name || key.id,
+            description: null,
+            value: `${key.balance || 0} sats`,
+            masked: false,
+            copyable: false,
+            qr: false,
+          })
+        }
       }
     }
 
@@ -98,10 +84,7 @@ export const getBalance = sdk.Action.withoutInput(
       version: "1",
       title: i18n("Get Balance"),
       message: null,
-      result:
-        items.length > 0
-          ? { type: "group", value: items }
-          : null,
+      result: items.length > 0 ? { type: "group", value: items } : null,
     }
   },
 )

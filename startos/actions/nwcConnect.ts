@@ -20,7 +20,7 @@ export const nwcConnect = sdk.Action.withInput(
     description: i18n("Connect to a Nostr Wallet Connect provider"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "NWC",
     visibility: "enabled",
     hasInput: true,
   }),

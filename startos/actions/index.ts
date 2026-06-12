@@ -13,13 +13,16 @@ import { nwcAutoRefill } from "./nwcAutoRefill"
 import { nwcFund } from "./nwcFund"
 import { sendCashu } from "./sendCashu"
 import { payBolt11 } from "./payBolt11"
+import { listClients } from "./listClients"
+import { addClient } from "./addClient"
+import { deleteClient } from "./deleteClient"
 
 export const actions = sdk.Actions.of()
   .addAction(getStatus)
-  .addAction(getBalance)
   .addAction(listModels)
   .addAction(refreshModels)
   .addAction(getUsage)
+  .addAction(getBalance)
   .addAction(receiveBolt11)
   .addAction(receiveCashu)
   .addAction(sendCashu)
@@ -29,3 +32,6 @@ export const actions = sdk.Actions.of()
   .addAction(nwcDisconnect)
   .addAction(nwcAutoRefill)
   .addAction(nwcFund)
+  .addAction(listClients)
+  .addAction(addClient)
+  .addAction(deleteClient)

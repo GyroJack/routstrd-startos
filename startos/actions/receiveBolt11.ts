@@ -22,7 +22,7 @@ export const receiveBolt11 = sdk.Action.withInput(
     description: i18n("Create a Lightning invoice to receive sats"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "Wallet",
     visibility: "enabled",
     hasInput: true,
   }),

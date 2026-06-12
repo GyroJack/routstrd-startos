@@ -35,7 +35,7 @@ export const nwcAutoRefill = sdk.Action.withInput(
     description: i18n("Configure automatic refill from your NWC wallet"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "NWC",
     visibility: "enabled",
     hasInput: true,
   }),

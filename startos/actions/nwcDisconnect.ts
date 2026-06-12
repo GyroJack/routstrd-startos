@@ -9,7 +9,7 @@ export const nwcDisconnect = sdk.Action.withoutInput(
     description: i18n("Disconnect from the NWC provider"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "NWC",
     visibility: "enabled",
   }),
   async ({ effects }) => {

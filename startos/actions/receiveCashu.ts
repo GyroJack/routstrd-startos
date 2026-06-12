@@ -20,7 +20,7 @@ export const receiveCashu = sdk.Action.withInput(
     description: i18n("Receive a Cashu token"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "Wallet",
     visibility: "enabled",
     hasInput: true,
   }),

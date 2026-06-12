@@ -9,7 +9,7 @@ export const getUsage = sdk.Action.withoutInput(
     description: i18n("Shows recent usage logs"),
     warning: null,
     allowedStatuses: "any",
-    group: null,
+    group: "Status",
     visibility: "enabled",
   }),
   async ({ effects }) => {

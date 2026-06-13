@@ -2,10 +2,10 @@ export const DEFAULT_LANG = 'en_US'
 
 const dict = {
   // main.ts
-  'Starting Routstrd Daemon!': 0,
-  'Routstrd Daemon': 1,
-  'The Routstrd daemon is ready': 2,
-  'The Routstrd daemon is not ready': 3,
+  'Starting Routstr daemon...': 0,
+  'Routstr daemon': 1,
+  'The Routstr daemon is ready': 2,
+  'The Routstr daemon is not ready': 3,
 
   // interfaces.ts
   'Routstrd API': 4,

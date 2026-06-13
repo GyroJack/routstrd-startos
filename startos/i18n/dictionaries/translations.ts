@@ -1,10 +1,10 @@
 import { LangDict } from './default'
 
 const es: LangDict = {
-  0: '¡Iniciando daemon Routstrd!',
-  1: 'Daemon Routstrd',
-  2: 'El daemon Routstrd está listo',
-  3: 'El daemon Routstrd no está listo',
+  0: '¡Iniciando daemon Routstr...',
+  1: 'Daemon Routstr',
+  2: 'El daemon Routstr está listo',
+  3: 'El daemon Routstr no está listo',
   4: 'API de Routstrd',
   5: 'La API compatible con OpenAI para routstrd',
   6: 'Obtener Saldo',
@@ -100,10 +100,10 @@ const es: LangDict = {
 }
 
 const de: LangDict = {
-  0: 'Starte Routstrd-Daemon!',
-  1: 'Routstrd-Daemon',
-  2: 'Der Routstrd-Daemon ist bereit',
-  3: 'Der Routstrd-Daemon ist nicht bereit',
+  0: 'Starte Routstr-Daemon...',
+  1: 'Routstr-Daemon',
+  2: 'Der Routstr-Daemon ist bereit',
+  3: 'Der Routstr-Daemon ist nicht bereit',
   4: 'Routstrd-API',
   5: 'Die OpenAI-kompatible API für routstrd',
   6: 'Guthaben abrufen',
@@ -199,10 +199,10 @@ const de: LangDict = {
 }
 
 const pl: LangDict = {
-  0: 'Uruchamianie demona Routstrd!',
-  1: 'Demon Routstrd',
-  2: 'Demon Routstrd jest gotowy',
-  3: 'Demon Routstrd nie jest gotowy',
+  0: 'Uruchamianie demona Routstr...',
+  1: 'Demon Routstr',
+  2: 'Demon Routstr jest gotowy',
+  3: 'Demon Routstr nie jest gotowy',
   4: 'API Routstrd',
   5: 'API zgodne z OpenAI dla routstrd',
   6: 'Sprawdź saldo',
@@ -298,10 +298,10 @@ const pl: LangDict = {
 }
 
 const fr: LangDict = {
-  0: 'Démarrage du démon Routstrd !',
-  1: 'Démon Routstrd',
-  2: 'Le démon Routstrd est prêt',
-  3: 'Le démon Routstrd n\'est pas prêt',
+  0: 'Démarrage du démon Routstr...',
+  1: 'Démon Routstr',
+  2: 'Le démon Routstr est prêt',
+  3: 'Le démon Routstr n\'est pas prêt',
   4: 'API Routstrd',
   5: 'L\'API compatible OpenAI pour routstrd',
   6: 'Obtenir le Solde',
